@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inventory Management System</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<nav>
+
+    <h2>Inventory System</h2>
+
+    <ul>
+
+        <li><a th:href="@{/}">Home</a></li>
+
+        <li><a th:href="@{/add}">Add Product</a></li>
+
+        <li><a th:href="@{/products}">Products</a></li>
+
+    </ul>
+
+</nav>
+
+<!-- Main Container -->
+
+<div class="container">
+
+    <h1>Inventory Management Dashboard</h1>
+
+    <p style="text-align:center; margin-bottom:30px;">
+        Manage your inventory easily by adding, updating,
+        searching and deleting products.
+    </p>
+
+    <!-- Dashboard Cards -->
+
+    <div class="dashboard">
+
+        <!-- Total Products -->
+        <div class="card">
+            <h3>Total Products</h3>
+            <div class="card-value" th:text="${totalProducts}"></div>
+            <p>Products Available</p>
+        </div>
+
+        <!-- Manage Stock -->
+        <div class="card">
+            <h3>Manage Stock</h3>
+            <div class="card-value" th:text="${totalStock}"></div>
+            <p>Total Items in Inventory</p>
+        </div>
+
+        <!-- Suppliers -->
+        <div class="card">
+            <h3>Suppliers</h3>
+            <div class="card-value" th:text="${supplierCount}"></div>
+            <p>Registered Suppliers</p>
+        </div>
+
+    </div>
+
+
+    <!-- Quick Actions -->
+
+    <h2>Quick Actions</h2>
+
+    <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap;">
+
+        <a th:href="@{/add}" class="btn btn-success">
+            ➕ Add Product
+        </a>
+
+        <a th:href="@{/products}" class="btn">
+            📋 View Products
+        </a>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+
+<footer>
+
+    © 2026 Inventory Management System |
+    Developed using Spring Boot + Thymeleaf
+
+</footer>
+
+</body>
+
+</html>
